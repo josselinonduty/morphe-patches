@@ -35,20 +35,20 @@ public final class SettingsActivity extends Activity {
     private static final String[][][] SECTIONS = {
         {
             {"Tabs"},
-            {Features.MAP_TAB, "Hide Map", "Removes the tab from the bar"},
-            {Features.STORIES_TAB, "Hide Stories", "Removes the tab from the bar"},
-            {Features.SPOTLIGHT_TAB, "Hide Spotlight", "Removes the tab from the bar"},
-            {Features.GAMES_TAB, "Hide Games", "Puts the Camera back in the middle"},
+            {Features.MAP_TAB, "Remove Map tab", "Removes the tab from the bar"},
+            {Features.STORIES_TAB, "Remove Stories tab", "Removes the tab from the bar"},
+            {Features.SPOTLIGHT_TAB, "Remove Spotlight tab", "Removes the tab from the bar"},
+            {Features.GAMES_TAB, "Remove Games tab", "Removes the tab from the bar"},
         },
         {
             {"Chat"},
-            {Features.MY_AI, "Hide My AI", "The AI row in the Chat list"},
-            {Features.TEAM_SNAPCHAT, "Hide Team Snapchat", "Its row in the Chat list"},
+            {Features.MY_AI, "Hide My AI", "Removes the row from the Chat list"},
+            {Features.TEAM_SNAPCHAT, "Hide Team Snapchat", "Removes the row from the Chat list"},
         },
         {
             {"Privacy"},
-            {Features.ADS, "Block ads", "Also blocks analytics uploads"},
-            {Features.LOCATION, "Block location", "Snapchat cannot see where you are"},
+            {Features.ADS, "Disable ads", "Also blocks analytics uploads"},
+            {Features.LOCATION, "Disable location", "Stops Snapchat reading your location"},
         },
     };
 
@@ -209,7 +209,7 @@ public final class SettingsActivity extends Activity {
 
     /**
      * Android only revokes a permission once the app is gone, so closing is the only way to
-     * apply "Block location" while a location permission is granted.
+     * apply "Disable location" while a location permission is granted.
      */
     private boolean mustClose() {
         return metaData().getBoolean(META_PREFIX + Features.LOCATION, false)
