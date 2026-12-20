@@ -30,6 +30,11 @@ public final class Features {
         app = application;
     }
 
+    /** Null until the Application is created. */
+    static Application app() {
+        return app;
+    }
+
     static SharedPreferences prefs(Context context) {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }

@@ -1,6 +1,7 @@
 package fr.josselinonduty.snapchat;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
@@ -18,19 +19,26 @@ import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 /**
- * Lists a switch for each patch present in the build, styled like Snapchat's own Settings. A
+ * Lists a control for each patch present in the build, styled like Snapchat's own Settings. A
  * patch declares itself with a {@code <meta-data>} flag in the manifest, so absent patches get no
- * switch.
+ * control.
  */
 public final class SettingsActivity extends Activity {
-    private static final String META_PREFIX = "fr.josselinonduty.snapchat.feature.";
+    static final String META_PREFIX = "fr.josselinonduty.snapchat.feature.";
 
     private static final String[][][] SECTIONS = {
         {
@@ -39,10 +47,11 @@ public final class SettingsActivity extends Activity {
         },
         {
             {"Tabs"},
-            {Features.MAP_TAB, "Remove Map tab", "Removes the tab from the bar"},
-            {Features.STORIES_TAB, "Remove Stories tab", "Removes the tab from the bar"},
-            {Features.SPOTLIGHT_TAB, "Remove Spotlight tab", "Removes the tab from the bar"},
-            {Features.GAMES_TAB, "Remove Games tab", "Removes the tab from the bar"},
+            {StartTab.KEY, "Default tab", "Opens when Snapchat starts"},
+            {Features.MAP_TAB, "Map tab", "Shown in the tab bar"},
+            {Features.STORIES_TAB, "Stories tab", "Shown in the tab bar"},
+            {Features.SPOTLIGHT_TAB, "Spotlight tab", "Shown in the tab bar"},
+            {Features.GAMES_TAB, "Games tab", "Shown in the tab bar"},
         },
         {
             {"Chat"},
@@ -56,24 +65,31 @@ public final class SettingsActivity extends Activity {
         },
     };
 
+    /** Switches that store a removal, so they are shown on while their tab is kept. */
+    private static final List<String> REMOVALS = Arrays.asList(
+            Features.MAP_TAB, Features.STORIES_TAB, Features.SPOTLIGHT_TAB, Features.GAMES_TAB);
+
     private int background;
     private int text;
     private int detail;
     private int track;
+    private int menu;
     private TextView note;
     private TextView button;
+    private Spinner startTab;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         boolean night = (getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        boolean amoled = metaData().getBoolean(META_PREFIX + Features.AMOLED, false)
+        boolean amoled = metaData(this).getBoolean(META_PREFIX + Features.AMOLED, false)
                 && Features.isOn(Features.AMOLED);
         background = night ? (amoled ? 0xFF000000 : 0xFF121212) : 0xFFFFFFFF;
         text = night ? 0xFFF5F5F5 : 0xFF16191C;
         detail = night ? 0xFF9BA1A8 : 0xFF656D78;
         track = night ? 0xFF4A4E54 : 0xFFD6D9DE;
+        menu = night ? 0xFF242629 : 0xFFFFFFFF;
         getWindow().setStatusBarColor(background);
         getWindow().setNavigationBarColor(background);
         getWindow().getDecorView().setSystemUiVisibility(night ? 0
@@ -97,7 +113,7 @@ public final class SettingsActivity extends Activity {
 
     private void addSections(LinearLayout list) {
         SharedPreferences prefs = Features.prefs(this);
-        Bundle flags = metaData();
+        Bundle flags = metaData(this);
         for (String[][] section : SECTIONS) {
             boolean titled = false;
             for (int i = 1; i < section.length; i++) {
@@ -109,7 +125,7 @@ public final class SettingsActivity extends Activity {
                     list.addView(title);
                     titled = true;
                 }
-                list.addView(row(prefs, row));
+                list.addView(row[0].equals(StartTab.KEY) ? startTabRow(prefs, row) : row(prefs, row));
             }
         }
     }
@@ -128,10 +144,6 @@ public final class SettingsActivity extends Activity {
     }
 
     private View row(SharedPreferences prefs, String[] entry) {
-        LinearLayout texts = column();
-        texts.addView(label(entry[1], 16, text, Style.MEDIUM));
-        texts.addView(label(entry[2], 13, detail, Style.REGULAR));
-
         Switch toggle = new Switch(this);
         toggle.setShowText(false);
         toggle.setTrackDrawable(states(size(48, 28, track), size(48, 28, Style.BLUE)));
@@ -140,20 +152,94 @@ public final class SettingsActivity extends Activity {
         toggle.setThumbTintList(ColorStateList.valueOf(0xFFFFFFFF));
         toggle.setBackground(null);
         toggle.setContentDescription(entry[1]);
-        toggle.setChecked(prefs.getBoolean(entry[0], Features.defaultOn(entry[0])));
+        boolean removal = REMOVALS.contains(entry[0]);
+        toggle.setChecked(prefs.getBoolean(entry[0], Features.defaultOn(entry[0])) != removal);
         toggle.setOnCheckedChangeListener(
                 (view, checked) -> {
-                    prefs.edit().putBoolean(entry[0], checked).commit();
+                    prefs.edit().putBoolean(entry[0], checked != removal).commit();
+                    fillStartTab(prefs);
                     updateRestartTexts();
                 });
+
+        View row = entryRow(entry, toggle);
+        row.setOnClickListener(v -> toggle.toggle());
+        return row;
+    }
+
+    private View startTabRow(SharedPreferences prefs, String[] entry) {
+        startTab = new Spinner(this, Spinner.MODE_DROPDOWN);
+        startTab.setContentDescription(entry[1]);
+        startTab.setPopupBackgroundDrawable(Style.pill(menu, dp(12)));
+        startTab.getBackground().setTint(detail);
+        fillStartTab(prefs);
+
+        View row = entryRow(entry, startTab);
+        row.setOnClickListener(v -> startTab.performClick());
+        return row;
+    }
+
+    private void fillStartTab(SharedPreferences prefs) {
+        if (startTab == null) return;
+        List<String> names = new ArrayList<>();
+        List<String> labels = new ArrayList<>();
+        names.add(null);
+        labels.add("Automatic");
+        for (String[] tab : StartTab.available(metaData(this))) {
+            names.add(tab[0]);
+            labels.add(tab[1]);
+        }
+        int chosen = names.indexOf(prefs.getString(StartTab.KEY, null));
+        if (chosen < 0) {
+            prefs.edit().remove(StartTab.KEY).commit();
+            chosen = 0;
+        }
+
+        startTab.setOnItemSelectedListener(null);
+        startTab.setAdapter(new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, labels) {
+            @Override
+            public View getView(int position, View recycled, ViewGroup parent) {
+                return style(super.getView(position, recycled, parent));
+            }
+
+            @Override
+            public View getDropDownView(int position, View recycled, ViewGroup parent) {
+                TextView item = style(super.getView(position, recycled, parent));
+                item.setMinWidth(dp(160));
+                item.setPadding(dp(16), dp(12), dp(16), dp(12));
+                return item;
+            }
+
+            private TextView style(View view) {
+                TextView item = (TextView) view;
+                item.setTextSize(16);
+                item.setTextColor(text);
+                Style.font(item, Style.MEDIUM);
+                return item;
+            }
+        });
+        startTab.setSelection(chosen, false);
+        startTab.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                prefs.edit().putString(StartTab.KEY, names.get(position)).commit();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {}
+        });
+    }
+
+    private View entryRow(String[] entry, View control) {
+        LinearLayout texts = column();
+        texts.addView(label(entry[1], 16, text, Style.MEDIUM));
+        texts.addView(label(entry[2], 13, detail, Style.REGULAR));
 
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(dp(56));
         row.setPadding(0, dp(8), 0, dp(8));
         row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1));
-        row.addView(toggle);
-        row.setOnClickListener(v -> toggle.toggle());
+        row.addView(control);
         return row;
     }
 
@@ -202,10 +288,10 @@ public final class SettingsActivity extends Activity {
         return drawable;
     }
 
-    private Bundle metaData() {
+    static Bundle metaData(Context context) {
         try {
-            ApplicationInfo info = getPackageManager()
-                    .getApplicationInfo(getPackageName(), PackageManager.GET_META_DATA);
+            ApplicationInfo info = context.getPackageManager()
+                    .getApplicationInfo(context.getPackageName(), PackageManager.GET_META_DATA);
             if (info.metaData != null) return info.metaData;
         } catch (PackageManager.NameNotFoundException ignored) {
             // Our own package always exists.
@@ -218,7 +304,7 @@ public final class SettingsActivity extends Activity {
      * apply "Disable location" while a location permission is granted.
      */
     private boolean mustClose() {
-        return metaData().getBoolean(META_PREFIX + Features.LOCATION, false)
+        return metaData(this).getBoolean(META_PREFIX + Features.LOCATION, false)
                 && !LocationPolicy.toRevoke(this).isEmpty();
     }
 
