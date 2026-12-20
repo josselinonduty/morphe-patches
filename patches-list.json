@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.3.0",
+  "version": "1.3.1-dev.1",
   "patches": [
     {
       "name": "Disable ads",
-      "description": "Blocks ad insertion (incl. chat feed sponsored rows), Blizzard analytics uploads and removes the advertising ID permissions.",
+      "description": "Blocks ads and analytics uploads, and removes the advertising ID permissions.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -31,7 +31,7 @@
     },
     {
       "name": "Disable location",
-      "description": "Reports no usable location provider and, on Android 13+, revokes location permissions.",
+      "description": "Hides your location from Snapchat and, on Android 13+, revokes location permissions.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -58,7 +58,7 @@
     },
     {
       "name": "Hide My AI",
-      "description": "Hides the My AI row from the Chat list.",
+      "description": "Removes the My AI row from the Chat list.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -85,7 +85,7 @@
     },
     {
       "name": "Hide Team Snapchat",
-      "description": "Hides the Team Snapchat row from the Chat list.",
+      "description": "Removes the Team Snapchat row from the Chat list.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -112,7 +112,7 @@
     },
     {
       "name": "Patch settings",
-      "description": "Adds a screen to turn the applied patches on or off without patching again. Open it from the button at the top of Snapchat's Settings, or by long-pressing the icon.",
+      "description": "Adds a screen to turn most patches on or off without patching again. Open it from the button at the top of Snapchat's Settings, or by long-pressing the icon.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -139,7 +139,7 @@
     },
     {
       "name": "Remove Games tab",
-      "description": "Shows the plain Camera icon and label in the center tab instead of Games.",
+      "description": "Removes the Games tab from the tab bar.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -247,7 +247,7 @@
     },
     {
       "name": "Show disclaimer",
-      "description": "Shows a one-time warning before the login screen: Snapchat has historically been unfriendly to modified apps, so only use accounts you do not care about.",
+      "description": "Shows a one-time warning when the app first opens: Snapchat has historically been unfriendly to modified apps, so only use accounts you do not care about.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -274,7 +274,7 @@
     },
     {
       "name": "Spoof Snapchat signature",
-      "description": "Required for login: reports Snapchat's original public certificate to in-process readers.",
+      "description": "Required for login: makes the patched app look originally signed.",
       "default": true,
       "category": null,
       "compatiblePackages": [
