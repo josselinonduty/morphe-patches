@@ -38,7 +38,7 @@ Prefer manual? Grab the `.mpp` bundle from the [latest release](https://github.c
 
 **Snapchat**
 
-- Targets `14.33.1.0` only. A new release can break the patches.
+- Use a supported version. A newer release can break the patches.
 - Input must be an APKM bundle.
 - `Spoof Snapchat signature` is required, otherwise login fails once the APK is re-signed.
 
