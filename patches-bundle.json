@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-20T15:57:40",
-  "description": "## [1.3.1-dev.1](https://github.com/josselinonduty/morphe-patches/compare/v1.3.0...v1.3.1-dev.1) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* **snapchat:** disable \"Block location\" and \"Remove tab\" patches by default ([e2c6ce6](https://github.com/josselinonduty/morphe-patches/commit/e2c6ce6128f43f238694115693642dd2c15866df))\n* **snapchat:** make settings more clear and uniform ([448760b](https://github.com/josselinonduty/morphe-patches/commit/448760b28f1334e39ac05d93171b8471ca6e559d))",
-  "download_url": "https://github.com/josselinonduty/morphe-patches/releases/download/v1.3.1-dev.1/patches-1.3.1-dev.1.mpp",
+  "created_at": "2026-12-20T16:08:21",
+  "description": "## [1.3.1](https://github.com/josselinonduty/morphe-patches/compare/v1.3.0...v1.3.1) (2026-12-20)\n\n### 🐛 Bug Fixes\n\n* **snapchat:** disable \"Block location\" and \"Remove tab\" patches by default ([e2c6ce6](https://github.com/josselinonduty/morphe-patches/commit/e2c6ce6128f43f238694115693642dd2c15866df))\n* **snapchat:** make settings more clear and uniform ([448760b](https://github.com/josselinonduty/morphe-patches/commit/448760b28f1334e39ac05d93171b8471ca6e559d))",
+  "download_url": "https://github.com/josselinonduty/morphe-patches/releases/download/v1.3.1/patches-1.3.1.mpp",
   "signature_download_url": "",
-  "version": "1.3.1-dev.1",
+  "version": "1.3.1",
   "public_key": "OmxxYdeQIlukOZ4Tnh1iuEXSMzi1goFAA2aOMxgFXhc="
 }
