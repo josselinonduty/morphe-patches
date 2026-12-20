@@ -25,7 +25,7 @@ Prefer manual? Grab the `.mpp` bundle from the [latest release](https://github.c
 ## 🩹 Patches list
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.3.1](https://github.com/josselinonduty/morphe-patches/releases/tag/v1.3.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**11 patches** across **1 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.3.2-dev.2](https://github.com/josselinonduty/morphe-patches/releases/tag/v1.3.2-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**11 patches** across **1 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@ Prefer manual? Grab the `.mpp` bundle from the [latest release](https://github.c
 
 **Snapchat**
 
-- Targets `14.33.1.0` only. A new release can break the patches.
+- Use a supported version. A newer release can break the patches.
 - Input must be an APKM bundle.
 - `Spoof Snapchat signature` is required, otherwise login fails once the APK is re-signed.
 

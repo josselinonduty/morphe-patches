@@ -1,9 +1,12 @@
 package fr.josselinonduty.snapchat;
 
-import java.lang.reflect.Field;
+import android.util.Log;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public final class UiTabs {
     private UiTabs() {}
@@ -12,12 +15,7 @@ public final class UiTabs {
     public static final int STORIES = 2;
     public static final int SPOTLIGHT = 4;
 
-    // Icon container view ids (14.33.1.0), read from the int field `b` of each tab spec.
-    // Spotlight has two specs (one per feature-flag branch).
-    private static final int ID_MAP = 0x7f0b1196;
-    private static final int ID_STORIES = 0x7f0b1190;
-    private static final int ID_SPOTLIGHT_A = 0x7f0b11a0;
-    private static final int ID_SPOTLIGHT_B = 0x7f0b119e;
+    private static final Pattern PAGE_TYPE = Pattern.compile("\\bpageType=(\\w+)");
 
     private static int hidden;
     // The app's tab model getter returns a cached list; the bar controller relies on that
@@ -54,18 +52,19 @@ public final class UiTabs {
     }
 
     private static int maskOf(Object tab) {
-        try {
-            Field f = tab.getClass().getDeclaredField("b");
-            f.setAccessible(true);
-            switch (f.getInt(tab)) {
-                case ID_MAP: return MAP;
-                case ID_STORIES: return STORIES;
-                case ID_SPOTLIGHT_A:
-                case ID_SPOTLIGHT_B: return SPOTLIGHT;
-                default: return 0;
-            }
-        } catch (ReflectiveOperationException e) {
+        // The labels of the tab's toString() survive obfuscation, unlike its field names.
+        Matcher page = PAGE_TYPE.matcher(tab.toString());
+        if (!page.find()) {
+            Log.w("PatchSettings", "tab without a page type, kept: " + tab);
             return 0;
+        }
+        switch (page.group(1)) {
+            case "Map": return MAP;
+            case "DiscoverFeed": return STORIES;
+            case "Spotlight":
+            // Takes Spotlight's place on some accounts.
+            case "SEARCH_V2_FIFTH_TAB_MAIN_PAGE_TYPE": return SPOTLIGHT;
+            default: return 0;
         }
     }
 }

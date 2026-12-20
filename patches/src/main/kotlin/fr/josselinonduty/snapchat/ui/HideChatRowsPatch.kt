@@ -10,16 +10,11 @@ import fr.josselinonduty.snapchat.snapBytecodePatch
 
 private const val UI_CHAT = "Lfr/josselinonduty/snapchat/UiChatList;"
 
-// Anchor (14.33.1.0: Lm0w;->H(Lu0w;)V): binder of one Chat-feed row (`ff_item`; row view Lfmw;).
-// Lu0w;->n0 is the Lxcu; FriendsFeedView model whose toString() carries `feedDisplayName=`.
-// Lm0w;->n0 is the row's container FrameLayout (the RecyclerView item).
-// Obfuscated names: pinned to this build.
+// Anchor: the trace section name of the Chat-feed row binder's onBind(model, previous).
 object ChatRowBindFingerprint : Fingerprint(
     returnType = "V",
-    parameters = listOf("Lu0w;"),
-    custom = { method, classDef ->
-        classDef.type == "Lm0w;" && method.name == "H"
-    },
+    parameters = listOf("L", "L"),
+    strings = listOf("FriendFeedItemViewBinding:onBind"),
 )
 
 // Shared hook (hidden dependency): hides the row when its name is enabled by a patch below.

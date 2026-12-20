@@ -12,22 +12,21 @@ final class Style {
     static final int YELLOW = 0xFFFFFC00;
     static final int BLUE = 0xFF0EADFF;
 
-    // Avenir Next font resources of 14.33.1.0 (names are obfuscated).
-    static final int BOLD = 0x7f090001;
-    static final int DEMI = 0x7f090002;
-    static final int MEDIUM = 0x7f090003;
-    static final int REGULAR = 0x7f090004;
+    // PostScript names: unlike resource names and ids, they are the same in every Snapchat build.
+    static final String BOLD = "AvenirNext-Bold";
+    static final String DEMI = "AvenirNext-DemiBold";
+    static final String MEDIUM = "AvenirNext-Medium";
+    static final String REGULAR = "AvenirNext-Regular";
 
-    static void font(TextView view, int id) {
+    static void font(TextView view, String name) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            try {
+            Integer id = Fonts.ids(view.getResources()).get(name);
+            if (id != null) {
                 view.setTypeface(view.getResources().getFont(id));
                 return;
-            } catch (RuntimeException missing) {
-                // Another Snapchat build: fall back to the system font.
             }
         }
-        view.setTypeface(id <= DEMI ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+        view.setTypeface(name.endsWith("Bold") ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
     }
 
     static GradientDrawable pill(int color, float radius) {
