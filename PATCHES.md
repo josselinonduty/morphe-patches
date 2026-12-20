@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.2.0** (`main`) · **10 patches** across **1 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.0-dev.1** (`dev`) · **11 patches** across **1 apps** · back to [README](README.md)
 
 ---
 
@@ -11,9 +11,10 @@
 | Patch | Details |
 |---|---|
 | **Disable ads** | Blocks ad insertion (incl. chat feed sponsored rows), Blizzard analytics uploads and removes the advertising ID permissions. |
-| **Disable location** | Removes location permissions and reports no usable location provider. |
+| **Disable location** | Reports no usable location provider and, on Android 13+, revokes location permissions. |
 | **Hide My AI** | Hides the My AI row from the Chat list. |
 | **Hide Team Snapchat** | Hides the Team Snapchat row from the Chat list. |
+| **Patch settings** | Adds a screen to turn the applied patches on or off without patching again. Open it from the button at the top of Snapchat's Settings, or by long-pressing the icon. |
 | **Remove Games tab** | Shows the plain Camera icon and label in the center tab instead of Games. |
 | **Remove Map tab** | Removes the Map tab from the tab bar. |
 | **Remove Spotlight tab** | Removes the Spotlight tab from the tab bar. |
