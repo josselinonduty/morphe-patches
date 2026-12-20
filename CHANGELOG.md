@@ -1,3 +1,9 @@
+## [1.5.0-dev.1](https://github.com/josselinonduty/morphe-patches/compare/v1.4.0...v1.5.0-dev.1) (2026-12-20)
+
+### ✨ New Features
+
+* **snapchat:** choose the default tab ([d4c481c](https://github.com/josselinonduty/morphe-patches/commit/d4c481c94e03e279e6c72af0ce0f3903d5f2b31a))
+
 ## [1.4.0](https://github.com/josselinonduty/morphe-patches/compare/v1.3.3...v1.4.0) (2026-12-20)
 
 ### ✨ New Features
