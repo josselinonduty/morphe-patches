@@ -134,7 +134,7 @@ public final class SettingsActivity extends Activity {
         toggle.setThumbTintList(ColorStateList.valueOf(0xFFFFFFFF));
         toggle.setBackground(null);
         toggle.setContentDescription(entry[1]);
-        toggle.setChecked(prefs.getBoolean(entry[0], true));
+        toggle.setChecked(prefs.getBoolean(entry[0], Features.defaultOn(entry[0])));
         toggle.setOnCheckedChangeListener(
                 (view, checked) -> {
                     prefs.edit().putBoolean(entry[0], checked).commit();
