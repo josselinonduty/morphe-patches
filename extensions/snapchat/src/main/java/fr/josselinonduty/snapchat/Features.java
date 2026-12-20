@@ -21,6 +21,7 @@ public final class Features {
     static final String MY_AI = "my_ai";
     static final String TEAM_SNAPCHAT = "team_snapchat";
     static final String LOCATION = "location";
+    static final String AMOLED = "amoled";
 
     private static volatile Application app;
     private static volatile String cameraLabel = "";

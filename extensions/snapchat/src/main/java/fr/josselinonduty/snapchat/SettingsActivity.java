@@ -34,6 +34,10 @@ public final class SettingsActivity extends Activity {
 
     private static final String[][][] SECTIONS = {
         {
+            {"Appearance"},
+            {Features.AMOLED, "AMOLED black", "Makes the dark theme true black"},
+        },
+        {
             {"Tabs"},
             {Features.MAP_TAB, "Remove Map tab", "Removes the tab from the bar"},
             {Features.STORIES_TAB, "Remove Stories tab", "Removes the tab from the bar"},
@@ -64,7 +68,9 @@ public final class SettingsActivity extends Activity {
         super.onCreate(state);
         boolean night = (getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        background = night ? 0xFF121212 : 0xFFFFFFFF;
+        boolean amoled = metaData().getBoolean(META_PREFIX + Features.AMOLED, false)
+                && Features.isOn(Features.AMOLED);
+        background = night ? (amoled ? 0xFF000000 : 0xFF121212) : 0xFFFFFFFF;
         text = night ? 0xFFF5F5F5 : 0xFF16191C;
         detail = night ? 0xFF9BA1A8 : 0xFF656D78;
         track = night ? 0xFF4A4E54 : 0xFFD6D9DE;
