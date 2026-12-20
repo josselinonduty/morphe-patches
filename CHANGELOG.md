@@ -1,3 +1,9 @@
+## [1.3.3-dev.1](https://github.com/josselinonduty/morphe-patches/compare/v1.3.2...v1.3.3-dev.1) (2026-12-20)
+
+### 🚀 Updated App Support
+
+* **snapchat:** add support for `14.37.0.56` ([3a236c5](https://github.com/josselinonduty/morphe-patches/commit/3a236c56078b44243c38b32d87cc30e072c2092b))
+
 ## [1.3.2](https://github.com/josselinonduty/morphe-patches/compare/v1.3.1...v1.3.2) (2026-12-20)
 
 ### 🐛 Bug Fixes

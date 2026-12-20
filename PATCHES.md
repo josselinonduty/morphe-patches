@@ -1,12 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.2** (`main`) · **11 patches** across **1 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.3-dev.1** (`dev`) · **11 patches** across **1 apps** · back to [README](README.md)
 
 ---
 
 ## Snapchat (com.snapchat.android)
 
-**Supported versions:** `14.33.1.0`
+**Supported versions:** `14.37.0.56` `14.33.1.0`
 
 | Patch | Details |
 |---|---|
