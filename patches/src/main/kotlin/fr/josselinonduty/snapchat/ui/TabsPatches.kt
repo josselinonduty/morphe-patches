@@ -6,6 +6,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.bytecodePatch
 import fr.josselinonduty.shared.prepend
 import fr.josselinonduty.snapchat.SNAPCHAT
+import fr.josselinonduty.snapchat.core.featureFlagPatch
 import fr.josselinonduty.snapchat.core.spoofSignaturePatch
 import fr.josselinonduty.snapchat.snapBytecodePatch
 
@@ -61,7 +62,7 @@ val removeMapTabPatch = snapBytecodePatch(
     name = "Remove Map tab",
     description = "Removes the Map tab from the tab bar.",
 ) {
-    dependsOn(tabListHookPatch)
+    dependsOn(tabListHookPatch, featureFlagPatch("map_tab"))
     execute { hideTabs(1) }
 }
 
@@ -69,7 +70,7 @@ val removeStoriesTabPatch = snapBytecodePatch(
     name = "Remove Stories tab",
     description = "Removes the Stories tab from the tab bar.",
 ) {
-    dependsOn(tabListHookPatch)
+    dependsOn(tabListHookPatch, featureFlagPatch("stories_tab"))
     execute { hideTabs(2) }
 }
 
@@ -77,6 +78,6 @@ val removeSpotlightTabPatch = snapBytecodePatch(
     name = "Remove Spotlight tab",
     description = "Removes the Spotlight tab from the tab bar.",
 ) {
-    dependsOn(tabListHookPatch)
+    dependsOn(tabListHookPatch, featureFlagPatch("spotlight_tab"))
     execute { hideTabs(4) }
 }
