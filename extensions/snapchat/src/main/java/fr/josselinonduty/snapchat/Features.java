@@ -5,8 +5,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 /**
- * Runtime switches for the applied patches. A switch defaults to on, so a patched app behaves
- * the same until the user turns something off in the patch settings screen.
+ * Runtime switches for the applied patches, changed in the patch settings screen. A switch
+ * defaults to on unless {@link #defaultOn} says otherwise.
  */
 public final class Features {
     private Features() {}
@@ -32,11 +32,25 @@ public final class Features {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
+    /** The tab removals and the location block wait for the user to turn them on. */
+    static boolean defaultOn(String key) {
+        switch (key) {
+            case GAMES_TAB:
+            case MAP_TAB:
+            case STORIES_TAB:
+            case SPOTLIGHT_TAB:
+            case LOCATION:
+                return false;
+            default:
+                return true;
+        }
+    }
+
     static boolean isOn(String key) {
         try {
-            return app == null || prefs(app).getBoolean(key, true);
+            return app == null ? defaultOn(key) : prefs(app).getBoolean(key, defaultOn(key));
         } catch (RuntimeException error) {
-            return true; // Called before the Application has a base context.
+            return defaultOn(key); // Called before the Application has a base context.
         }
     }
 

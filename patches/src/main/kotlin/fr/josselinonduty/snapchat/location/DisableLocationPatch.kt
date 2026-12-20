@@ -47,7 +47,7 @@ private val disableLocationComponentsPatch = resourcePatch {
 
 val disableLocationPatch = snapBytecodePatch(
     name = "Disable location",
-    description = "Reports no usable location provider and, on Android 13+, revokes location permissions.",
+    description = "Hides your location from Snapchat and, on Android 13+, revokes location permissions.",
 ) {
     dependsOn(disableLocationComponentsPatch, featureFlagPatch("location"))
     execute {

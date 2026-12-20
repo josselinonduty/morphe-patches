@@ -17,7 +17,7 @@ private const val ICON = """<?xml version="1.0" encoding="utf-8"?>
 
 val settingsPatch = snapResourcePatch(
     name = "Patch settings",
-    description = "Adds a screen to turn the applied patches on or off without patching again. " +
+    description = "Adds a screen to turn most patches on or off without patching again. " +
         "Open it from the button at the top of Snapchat's Settings, or by long-pressing the icon.",
 ) {
     execute {

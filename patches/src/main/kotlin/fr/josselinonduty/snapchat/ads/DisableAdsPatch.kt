@@ -72,7 +72,7 @@ private val removeAdIdPermissionsPatch = resourcePatch {
 
 val disableAdsPatch = snapBytecodePatch(
     name = "Disable ads",
-    description = "Blocks ad insertion (incl. chat feed sponsored rows), Blizzard analytics uploads and removes the advertising ID permissions.",
+    description = "Blocks ads and analytics uploads, and removes the advertising ID permissions.",
 ) {
     dependsOn(removeAdIdPermissionsPatch, featureFlagPatch("ads"))
 

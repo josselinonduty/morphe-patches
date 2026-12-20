@@ -55,7 +55,7 @@ public final class Disclaimer implements Application.ActivityLifecycleCallbacks 
             }
             dialog = new AlertDialog.Builder(activity, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
                     .setTitle("Modified app")
-                    .setMessage("This Snapchat build is modified by very new patches. Snapchat has "
+                    .setMessage("This is a modified version of Snapchat. Snapchat has "
                             + "historically been unfriendly to modified apps, so your account may be "
                             + "locked or banned.\n\n"
                             + "Only use accounts you do not care about.")

@@ -1,3 +1,10 @@
+## [1.3.1-dev.1](https://github.com/josselinonduty/morphe-patches/compare/v1.3.0...v1.3.1-dev.1) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **snapchat:** disable "Block location" and "Remove tab" patches by default ([e2c6ce6](https://github.com/josselinonduty/morphe-patches/commit/e2c6ce6128f43f238694115693642dd2c15866df))
+* **snapchat:** make settings more clear and uniform ([448760b](https://github.com/josselinonduty/morphe-patches/commit/448760b28f1334e39ac05d93171b8471ca6e559d))
+
 ## [1.3.0](https://github.com/josselinonduty/morphe-patches/compare/v1.2.0...v1.3.0) (2026-12-20)
 
 ### ✨ New Features
