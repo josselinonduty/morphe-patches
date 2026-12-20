@@ -1,3 +1,10 @@
+## [1.3.2](https://github.com/josselinonduty/morphe-patches/compare/v1.3.1...v1.3.2) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **snapchat:** depend less on version-specific names in UI patches ([1ab3cf8](https://github.com/josselinonduty/morphe-patches/commit/1ab3cf807bca8ff8fef5a5407946611256c7f0ed))
+* **snapchat:** read tab names from the tab's description ([d9faef0](https://github.com/josselinonduty/morphe-patches/commit/d9faef0d899631fc6840d3cdd25140df09a3d52e))
+
 ## [1.3.2-dev.2](https://github.com/josselinonduty/morphe-patches/compare/v1.3.2-dev.1...v1.3.2-dev.2) (2026-12-20)
 
 ### 🐛 Bug Fixes
