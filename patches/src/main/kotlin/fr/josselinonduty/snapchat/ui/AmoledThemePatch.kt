@@ -44,8 +44,12 @@ private val amoledStylePatch = resourcePatch {
         resourceXml("res/values/colors.xml").use { document ->
             document.elements("color").forEach { colors[it.attribute("name")!!] = it.text.trim() }
         }
-        fun resolve(value: String): String =
-            if (value.startsWith("@color/")) colors[value.substringAfter('/')]?.let(::resolve) ?: value else value.lowercase()
+        // The decoder writes opaque colors as #rrggbb in some files and #aarrggbb in others.
+        fun resolve(value: String): String = when {
+            value.startsWith("@color/") -> colors[value.substringAfter('/')]?.let(::resolve) ?: value
+            value.startsWith("#") && value.length == 7 -> "#ff" + value.substring(1).lowercase()
+            else -> value.lowercase()
+        }
 
         lateinit var surface: String
         resourceXml("res/values/styles.xml").use { document ->
