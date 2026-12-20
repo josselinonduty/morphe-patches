@@ -54,6 +54,12 @@ public final class SettingsActivity extends Activity {
             {Features.GAMES_TAB, "Games tab", "Shown in the tab bar"},
         },
         {
+            {"Camera"},
+            {Cameras.DEFAULT, "Default camera", "Opens when Snapchat starts"},
+            {Cameras.FRONT, "Front camera", "Snapchat acts as if it had none"},
+            {Cameras.BACK, "Back camera", "Snapchat acts as if it had none"},
+        },
+        {
             {"Chat"},
             {Features.MY_AI, "Hide My AI", "Removes the row from the Chat list"},
             {Features.TEAM_SNAPCHAT, "Hide Team Snapchat", "Removes the row from the Chat list"},
@@ -77,6 +83,7 @@ public final class SettingsActivity extends Activity {
     private TextView note;
     private TextView button;
     private Spinner startTab;
+    private Spinner defaultCamera;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -125,8 +132,23 @@ public final class SettingsActivity extends Activity {
                     list.addView(title);
                     titled = true;
                 }
-                list.addView(row[0].equals(StartTab.KEY) ? startTabRow(prefs, row) : row(prefs, row));
+                list.addView(control(prefs, row));
             }
+        }
+    }
+
+    private View control(SharedPreferences prefs, String[] entry) {
+        switch (entry[0]) {
+            case StartTab.KEY:
+                startTab = spinner(entry[1]);
+                fillStartTab(prefs);
+                return spinnerRow(entry, startTab);
+            case Cameras.DEFAULT:
+                defaultCamera = spinner(entry[1]);
+                fillDefaultCamera(prefs);
+                return spinnerRow(entry, defaultCamera);
+            default:
+                return row(prefs, entry);
         }
     }
 
@@ -158,6 +180,7 @@ public final class SettingsActivity extends Activity {
                 (view, checked) -> {
                     prefs.edit().putBoolean(entry[0], checked != removal).commit();
                     fillStartTab(prefs);
+                    fillDefaultCamera(prefs);
                     updateRestartTexts();
                 });
 
@@ -166,16 +189,35 @@ public final class SettingsActivity extends Activity {
         return row;
     }
 
-    private View startTabRow(SharedPreferences prefs, String[] entry) {
-        startTab = new Spinner(this, Spinner.MODE_DROPDOWN);
-        startTab.setContentDescription(entry[1]);
-        startTab.setPopupBackgroundDrawable(Style.pill(menu, dp(12)));
-        startTab.getBackground().setTint(detail);
-        fillStartTab(prefs);
+    private Spinner spinner(String description) {
+        Spinner spinner = new Spinner(this, Spinner.MODE_DROPDOWN);
+        spinner.setContentDescription(description);
+        spinner.setPopupBackgroundDrawable(Style.pill(menu, dp(12)));
+        spinner.getBackground().setTint(detail);
+        return spinner;
+    }
 
-        View row = entryRow(entry, startTab);
-        row.setOnClickListener(v -> startTab.performClick());
+    private View spinnerRow(String[] entry, Spinner spinner) {
+        View row = entryRow(entry, spinner);
+        row.setOnClickListener(v -> spinner.performClick());
         return row;
+    }
+
+    private void fillDefaultCamera(SharedPreferences prefs) {
+        if (defaultCamera == null) return;
+        List<String> names = new ArrayList<>();
+        List<String> labels = new ArrayList<>();
+        names.add(null);
+        labels.add("Automatic");
+        if (prefs.getBoolean(Cameras.FRONT, true)) {
+            names.add(Cameras.FRONT_FACING);
+            labels.add("Front");
+        }
+        if (prefs.getBoolean(Cameras.BACK, true)) {
+            names.add(Cameras.BACK_FACING);
+            labels.add("Back");
+        }
+        fill(defaultCamera, prefs, Cameras.DEFAULT, names, labels);
     }
 
     private void fillStartTab(SharedPreferences prefs) {
@@ -188,14 +230,20 @@ public final class SettingsActivity extends Activity {
             names.add(tab[0]);
             labels.add(tab[1]);
         }
-        int chosen = names.indexOf(prefs.getString(StartTab.KEY, null));
+        fill(startTab, prefs, StartTab.KEY, names, labels);
+    }
+
+    /** Offers {@code labels} in a dropdown that stores the matching name, or nothing for a null one. */
+    private void fill(Spinner spinner, SharedPreferences prefs, String key,
+            List<String> names, List<String> labels) {
+        int chosen = names.indexOf(prefs.getString(key, null));
         if (chosen < 0) {
-            prefs.edit().remove(StartTab.KEY).commit();
+            prefs.edit().remove(key).commit();
             chosen = 0;
         }
 
-        startTab.setOnItemSelectedListener(null);
-        startTab.setAdapter(new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, labels) {
+        spinner.setOnItemSelectedListener(null);
+        spinner.setAdapter(new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, labels) {
             @Override
             public View getView(int position, View recycled, ViewGroup parent) {
                 return style(super.getView(position, recycled, parent));
@@ -217,11 +265,11 @@ public final class SettingsActivity extends Activity {
                 return item;
             }
         });
-        startTab.setSelection(chosen, false);
-        startTab.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        spinner.setSelection(chosen, false);
+        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                prefs.edit().putString(StartTab.KEY, names.get(position)).commit();
+                prefs.edit().putString(key, names.get(position)).commit();
             }
 
             @Override
