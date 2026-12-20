@@ -1,3 +1,9 @@
+## [1.5.0-dev.3](https://github.com/josselinonduty/morphe-patches/compare/v1.5.0-dev.2...v1.5.0-dev.3) (2026-12-20)
+
+### ✨ New Features
+
+* **snapchat:** block swiping and targeting removed tabs, resources ([bf0f5b5](https://github.com/josselinonduty/morphe-patches/commit/bf0f5b5dc45a5cc78b147e928e827bad4a452eea))
+
 ## [1.5.0-dev.2](https://github.com/josselinonduty/morphe-patches/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2026-12-20)
 
 ### ✨ New Features
