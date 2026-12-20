@@ -1,3 +1,9 @@
+## [1.4.0-dev.1](https://github.com/josselinonduty/morphe-patches/compare/v1.3.3...v1.4.0-dev.1) (2026-12-20)
+
+### ✨ New Features
+
+* **snapchat:** add AMOLED dark theme patch ([0be4333](https://github.com/josselinonduty/morphe-patches/commit/0be4333beb05c30e72aea19baa19e01ae32fa696))
+
 ## [1.3.3](https://github.com/josselinonduty/morphe-patches/compare/v1.3.2...v1.3.3) (2026-12-20)
 
 ### 🚀 Updated App Support

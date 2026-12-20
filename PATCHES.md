@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.3** (`main`) · **11 patches** across **1 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.4.0-dev.1** (`dev`) · **12 patches** across **1 apps** · back to [README](README.md)
 
 ---
 
@@ -10,6 +10,7 @@
 
 | Patch | Details |
 |---|---|
+| **AMOLED dark theme** | Makes the greys of Snapchat's dark theme true black. |
 | **Disable ads** | Blocks ads and analytics uploads, and removes the advertising ID permissions. |
 | **Disable location** | Hides your location from Snapchat and, on Android 13+, revokes location permissions. |
 | **Hide My AI** | Removes the My AI row from the Chat list. |
