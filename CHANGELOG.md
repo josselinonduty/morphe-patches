@@ -1,3 +1,15 @@
+## [1.4.0-dev.2](https://github.com/josselinonduty/morphe-patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **snapchat:** match 6-digit colors in the AMOLED dark theme ([64e9890](https://github.com/josselinonduty/morphe-patches/commit/64e9890850d8605ef698e8011b2ab4b683f3dbf5)), closes [#rrggbb](https://github.com/josselinonduty/morphe-patches/issues/rrggbb)
+
+## [1.4.0-dev.1](https://github.com/josselinonduty/morphe-patches/compare/v1.3.3...v1.4.0-dev.1) (2026-12-20)
+
+### ✨ New Features
+
+* **snapchat:** add AMOLED dark theme patch ([0be4333](https://github.com/josselinonduty/morphe-patches/commit/0be4333beb05c30e72aea19baa19e01ae32fa696))
+
 ## [1.3.3](https://github.com/josselinonduty/morphe-patches/compare/v1.3.2...v1.3.3) (2026-12-20)
 
 ### 🚀 Updated App Support
