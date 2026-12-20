@@ -1,3 +1,9 @@
+## [1.3.2-dev.1](https://github.com/josselinonduty/morphe-patches/compare/v1.3.1...v1.3.2-dev.1) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* **snapchat:** depend less on version-specific names in UI patches ([1ab3cf8](https://github.com/josselinonduty/morphe-patches/commit/1ab3cf807bca8ff8fef5a5407946611256c7f0ed))
+
 ## [1.3.1](https://github.com/josselinonduty/morphe-patches/compare/v1.3.0...v1.3.1) (2026-12-20)
 
 ### 🐛 Bug Fixes
