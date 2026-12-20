@@ -1,3 +1,9 @@
+## [1.5.0-dev.2](https://github.com/josselinonduty/morphe-patches/compare/v1.5.0-dev.1...v1.5.0-dev.2) (2026-12-20)
+
+### ✨ New Features
+
+* **snapchat:** disable cameras and choose the default one ([ca5ac73](https://github.com/josselinonduty/morphe-patches/commit/ca5ac7384094dffa47de2ca78a3dc5e1e2144352))
+
 ## [1.5.0-dev.1](https://github.com/josselinonduty/morphe-patches/compare/v1.4.0...v1.5.0-dev.1) (2026-12-20)
 
 ### ✨ New Features
