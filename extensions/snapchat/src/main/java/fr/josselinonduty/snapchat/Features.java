@@ -23,6 +23,7 @@ public final class Features {
     static final String LOCATION = "location";
 
     private static volatile Application app;
+    private static volatile String cameraLabel = "";
 
     static void attach(Application application) {
         app = application;
@@ -64,11 +65,20 @@ public final class Features {
         return isOn(LOCATION);
     }
 
-    public static boolean keepGamesButton(boolean present) {
-        return present && !isOn(GAMES_TAB);
-    }
-
     public static Object gamesPlugin(Object plugin) {
         return isOn(GAMES_TAB) ? null : plugin;
+    }
+
+    public static void setCameraLabel(String label) {
+        cameraLabel = label;
+    }
+
+    /** The Camera tab's label when it has no Games plugin. */
+    public static String gamesFallbackLabel() {
+        return isOn(GAMES_TAB) ? cameraLabel : "";
+    }
+
+    public static boolean keepGamesButton(boolean present) {
+        return present && !isOn(GAMES_TAB);
     }
 }

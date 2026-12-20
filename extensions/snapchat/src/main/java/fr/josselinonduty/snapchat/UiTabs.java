@@ -1,9 +1,14 @@
 package fr.josselinonduty.snapchat;
 
+import android.util.Log;
+
 import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public final class UiTabs {
     private UiTabs() {}
@@ -12,12 +17,7 @@ public final class UiTabs {
     public static final int STORIES = 2;
     public static final int SPOTLIGHT = 4;
 
-    // Icon container view ids (14.33.1.0), read from the int field `b` of each tab spec.
-    // Spotlight has two specs (one per feature-flag branch).
-    private static final int ID_MAP = 0x7f0b1196;
-    private static final int ID_STORIES = 0x7f0b1190;
-    private static final int ID_SPOTLIGHT_A = 0x7f0b11a0;
-    private static final int ID_SPOTLIGHT_B = 0x7f0b119e;
+    private static final Pattern TAG = Pattern.compile("\\btag='([^']*)'");
 
     private static int hidden;
     // The app's tab model getter returns a cached list; the bar controller relies on that
@@ -54,18 +54,35 @@ public final class UiTabs {
     }
 
     private static int maskOf(Object tab) {
-        try {
-            Field f = tab.getClass().getDeclaredField("b");
-            f.setAccessible(true);
-            switch (f.getInt(tab)) {
-                case ID_MAP: return MAP;
-                case ID_STORIES: return STORIES;
-                case ID_SPOTLIGHT_A:
-                case ID_SPOTLIGHT_B: return SPOTLIGHT;
-                default: return 0;
-            }
-        } catch (ReflectiveOperationException e) {
+        String tag = tagOf(tab);
+        if (tag == null) {
+            Log.w("PatchSettings", "tab without a page tag, kept: " + tab);
             return 0;
         }
+        switch (tag) {
+            case "Map": return MAP;
+            case "DiscoverFeed": return STORIES;
+            case "Spotlight":
+            // Takes Spotlight's place on some accounts.
+            case "SEARCH_V2_FIFTH_TAB_MAIN_PAGE_TYPE": return SPOTLIGHT;
+            default: return 0;
+        }
+    }
+
+    /** Reads the tag from the tab's MainPageType field, recognized by its toString() output. */
+    private static String tagOf(Object tab) {
+        for (Field field : tab.getClass().getDeclaredFields()) {
+            if (field.getType().isPrimitive() || Modifier.isStatic(field.getModifiers())) continue;
+            try {
+                field.setAccessible(true);
+                String text = String.valueOf(field.get(tab));
+                if (!text.startsWith("MainPageType(")) continue;
+                Matcher tag = TAG.matcher(text);
+                return tag.find() ? tag.group(1) : null;
+            } catch (ReflectiveOperationException e) {
+                return null;
+            }
+        }
+        return null;
     }
 }

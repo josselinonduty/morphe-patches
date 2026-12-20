@@ -174,7 +174,7 @@ public final class SettingsActivity extends Activity {
         return layout;
     }
 
-    private TextView label(String value, int size, int color, int font) {
+    private TextView label(String value, int size, int color, String font) {
         TextView view = new TextView(this);
         view.setText(value);
         view.setTextSize(size);
