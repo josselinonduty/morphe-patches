@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** UI helpers for the tab bar. */
 public final class UiTabs {
     private UiTabs() {}
 
@@ -32,19 +31,26 @@ public final class UiTabs {
     }
 
     public static synchronized List<Object> filter(List<?> tabs) {
-        if (cached != null && tabs == source && hidden == sourceMask) {
+        int mask = hidden & userMask();
+        if (cached != null && tabs == source && mask == sourceMask) {
             return cached;
         }
         List<Object> kept = new ArrayList<>();
         for (Object tab : tabs) {
-            if ((hidden & maskOf(tab)) == 0) {
+            if ((mask & maskOf(tab)) == 0) {
                 kept.add(tab);
             }
         }
         source = tabs;
-        sourceMask = hidden;
+        sourceMask = mask;
         cached = Collections.unmodifiableList(kept);
         return cached;
+    }
+
+    private static int userMask() {
+        return (Features.isOn(Features.MAP_TAB) ? MAP : 0)
+                | (Features.isOn(Features.STORIES_TAB) ? STORIES : 0)
+                | (Features.isOn(Features.SPOTLIGHT_TAB) ? SPOTLIGHT : 0);
     }
 
     private static int maskOf(Object tab) {

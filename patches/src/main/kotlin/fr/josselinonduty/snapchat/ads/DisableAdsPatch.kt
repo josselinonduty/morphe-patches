@@ -4,10 +4,11 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.resourcePatch
 import com.android.tools.smali.dexlib2.AccessFlags
-import fr.josselinonduty.shared.prepend
+import fr.josselinonduty.shared.prependIf
 import fr.josselinonduty.shared.removeUsesPermissions
-import fr.josselinonduty.shared.returnFalse
 import fr.josselinonduty.snapchat.SNAPCHAT
+import fr.josselinonduty.snapchat.core.FEATURES
+import fr.josselinonduty.snapchat.core.featureFlagPatch
 import fr.josselinonduty.snapchat.snapBytecodePatch
 
 private const val SINGLE = "Lio/reactivex/rxjava3/core/Single;"
@@ -44,7 +45,7 @@ object BlizzardUploadFingerprint : Fingerprint(
 )
 
 // Anchor (14.33.1.0: Ldeh;->buildAdRequest): ConversationAdsManagerDelegate, the JNI delegate the
-// native Friends/Chat feed calls to build the request for its sponsored row ("Primark · Publicité").
+// native Friends/Chat feed calls to build the request for its sponsored row.
 // Method name and types belong to the JNI interface, so they are not obfuscated.
 // Reporting NOTFOUND makes the native side drop the request, so no ad row is inserted.
 object ChatFeedAdRequestFingerprint : Fingerprint(
@@ -73,12 +74,15 @@ val disableAdsPatch = snapBytecodePatch(
     name = "Disable ads",
     description = "Blocks ad insertion (incl. chat feed sponsored rows), Blizzard analytics uploads and removes the advertising ID permissions.",
 ) {
-    dependsOn(removeAdIdPermissionsPatch)
+    dependsOn(removeAdIdPermissionsPatch, featureFlagPatch("ads"))
 
     execute {
-        AdEnabledGateFingerprint.method.returnFalse()
+        val blockAds = "$FEATURES->blockAds()Z"
 
-        ChatFeedAdRequestFingerprint.method.prepend(
+        AdEnabledGateFingerprint.method.prependIf(blockAds, "const/4 v0, 0x0\nreturn v0")
+
+        ChatFeedAdRequestFingerprint.method.prependIf(
+            blockAds,
             """
                 sget-object v0, Lcom/snapchat/client/messaging/CallbackStatus;->NOTFOUND:Lcom/snapchat/client/messaging/CallbackStatus;
                 invoke-virtual {p1, v0}, Lcom/snapchat/client/messaging/BuildAdRequestCallback;->onError(Lcom/snapchat/client/messaging/CallbackStatus;)V
@@ -86,7 +90,8 @@ val disableAdsPatch = snapBytecodePatch(
             """,
         )
 
-        BlizzardUploadFingerprint.method.prepend(
+        BlizzardUploadFingerprint.method.prependIf(
+            blockAds,
             """
                 new-instance v0, $SINGLE_JUST
                 invoke-direct {v0, p1}, $SINGLE_JUST-><init>(Ljava/lang/Object;)V

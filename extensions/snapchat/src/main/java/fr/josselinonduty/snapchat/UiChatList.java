@@ -5,7 +5,6 @@ import android.view.ViewGroup;
 
 import java.util.regex.Pattern;
 
-/** Chat feed helpers: hides the "My AI" and "Team Snapchat" rows. */
 public final class UiChatList {
     private UiChatList() {}
 
@@ -29,8 +28,9 @@ public final class UiChatList {
         if (feedRow == null) return false;
         int mask = enabled;
         String text = feedRow.toString();
-        return ((mask & MY_AI) != 0 && MY_AI_ROW.matcher(text).find())
-            || ((mask & TEAM_SNAPCHAT) != 0 && TEAM_ROW.matcher(text).find());
+        return ((mask & MY_AI) != 0 && Features.isOn(Features.MY_AI) && MY_AI_ROW.matcher(text).find())
+            || ((mask & TEAM_SNAPCHAT) != 0 && Features.isOn(Features.TEAM_SNAPCHAT)
+                && TEAM_ROW.matcher(text).find());
     }
 
     private static Object field(Object owner, String name) {
