@@ -71,6 +71,11 @@ public final class SettingsActivity extends Activity {
                     "Only unlocks what the app does on the phone. Subscription requests and analytics are blocked"},
         },
         {
+            {"Developer"},
+            {Features.DEVELOPER, "Developer mode",
+                    "Logs screens, taps and every request to logcat (tag SnapDev). Nothing is sent anywhere"},
+        },
+        {
             {"Privacy"},
             {Features.ADS, "Disable ads", "Also blocks analytics uploads"},
             {Features.LOCATION, "Disable location", "Stops Snapchat reading your location"},

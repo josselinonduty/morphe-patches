@@ -24,6 +24,7 @@ public final class Features {
     static final String LOCATION = "location";
     static final String AMOLED = "amoled";
     static final String PLUS = "snapchat_plus";
+    static final String DEVELOPER = "developer_mode";
 
     private static volatile Application app;
     private static volatile String cameraLabel = "";
@@ -50,6 +51,7 @@ public final class Features {
             case SPOTLIGHT_TAB:
             case LOCATION:
             case PLUS:
+            case DEVELOPER:
                 return false;
             default:
                 return true;
