@@ -76,18 +76,24 @@ private fun enableRows(mask: Int) = ChatRowBindFingerprint.method.prepend(
 
 val hideMyAiPatch = snapBytecodePatch(
     name = "Hide My AI",
-    description = "Removes the My AI row from the Chat list.",
+    description = "Removes My AI from the Chat list and from the contacts (new chat, send to...).",
 ) {
-    dependsOn(chatRowHookPatch, featureFlagPatch("my_ai"))
-    execute { enableRows(1) }
+    dependsOn(chatRowHookPatch, contactFilterHookPatch, featureFlagPatch("my_ai"))
+    execute {
+        enableRows(1)
+        removeContact(1)
+    }
 }
 
 val hideTeamSnapchatPatch = snapBytecodePatch(
     name = "Hide Team Snapchat",
-    description = "Removes the Team Snapchat row from the Chat list.",
+    description = "Removes Team Snapchat from the Chat list and from the contacts (new chat, send to...).",
 ) {
-    dependsOn(chatRowHookPatch, featureFlagPatch("team_snapchat"))
-    execute { enableRows(2) }
+    dependsOn(chatRowHookPatch, contactFilterHookPatch, featureFlagPatch("team_snapchat"))
+    execute {
+        enableRows(2)
+        removeContact(2)
+    }
 }
 
 val hideGamesPatch = snapBytecodePatch(
