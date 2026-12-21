@@ -1,3 +1,11 @@
+## [1.5.0](https://github.com/josselinonduty/morphe-patches/compare/v1.4.0...v1.5.0) (2026-12-21)
+
+### ✨ New Features
+
+* **snapchat:** block swiping and targeting removed tabs, resources ([bf0f5b5](https://github.com/josselinonduty/morphe-patches/commit/bf0f5b5dc45a5cc78b147e928e827bad4a452eea))
+* **snapchat:** choose the default tab ([d4c481c](https://github.com/josselinonduty/morphe-patches/commit/d4c481c94e03e279e6c72af0ce0f3903d5f2b31a))
+* **snapchat:** disable cameras and choose the default one ([ca5ac73](https://github.com/josselinonduty/morphe-patches/commit/ca5ac7384094dffa47de2ca78a3dc5e1e2144352))
+
 ## [1.5.0-dev.3](https://github.com/josselinonduty/morphe-patches/compare/v1.5.0-dev.2...v1.5.0-dev.3) (2026-12-20)
 
 ### ✨ New Features
