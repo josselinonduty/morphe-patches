@@ -1,3 +1,10 @@
+## [1.6.0-dev.2](https://github.com/josselinonduty/morphe-patches/compare/v1.6.0-dev.1...v1.6.0-dev.2) (2026-12-21)
+
+### ✨ New Features
+
+* **snapchat:** add a developer mode that logs screens, taps and requests ([c655a1b](https://github.com/josselinonduty/morphe-patches/commit/c655a1b31f44624f0c04f6b6f5cc48bf585069fc))
+* **snapchat:** unlock Snapchat+ features locally without contacting the server ([af213a8](https://github.com/josselinonduty/morphe-patches/commit/af213a8032c16cd6c4bd8431ee4fcdca55b5314e))
+
 ## [1.6.0-dev.1](https://github.com/josselinonduty/morphe-patches/compare/v1.5.0...v1.6.0-dev.1) (2026-12-21)
 
 ### ✨ New Features
