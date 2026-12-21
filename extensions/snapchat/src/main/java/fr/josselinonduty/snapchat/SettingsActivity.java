@@ -66,6 +66,11 @@ public final class SettingsActivity extends Activity {
             {Features.TEAM_SNAPCHAT, "Hide Team Snapchat", "Removes it from the Chat list and the contacts"},
         },
         {
+            {"Snapchat+"},
+            {Features.PLUS, "Unlock Snapchat+ locally",
+                    "Only unlocks what the app does on the phone. Subscription requests and analytics are blocked"},
+        },
+        {
             {"Privacy"},
             {Features.ADS, "Disable ads", "Also blocks analytics uploads"},
             {Features.LOCATION, "Disable location", "Stops Snapchat reading your location"},

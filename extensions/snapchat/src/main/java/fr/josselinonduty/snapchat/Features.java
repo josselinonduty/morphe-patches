@@ -23,6 +23,7 @@ public final class Features {
     static final String TEAM_SNAPCHAT = "team_snapchat";
     static final String LOCATION = "location";
     static final String AMOLED = "amoled";
+    static final String PLUS = "snapchat_plus";
 
     private static volatile Application app;
     private static volatile String cameraLabel = "";
@@ -48,6 +49,7 @@ public final class Features {
             case STORIES_TAB:
             case SPOTLIGHT_TAB:
             case LOCATION:
+            case PLUS:
                 return false;
             default:
                 return true;
@@ -66,6 +68,16 @@ public final class Features {
 
     public static boolean blockAds() {
         return isOn(ADS);
+    }
+
+    /** Snapchat+ state comes from the server's config; while faked it is the local default. */
+    public static boolean plusState() {
+        return isOn(PLUS);
+    }
+
+    /** Analytics carry the subscription tier, so they stay off while Snapchat+ is faked. */
+    public static boolean blockAnalytics() {
+        return isOn(PLUS);
     }
 
     public static boolean blockLocation() {
