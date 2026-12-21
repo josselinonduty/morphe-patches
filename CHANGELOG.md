@@ -1,3 +1,14 @@
+## [1.6.0-dev.1](https://github.com/josselinonduty/morphe-patches/compare/v1.5.0...v1.6.0-dev.1) (2026-12-21)
+
+### ✨ New Features
+
+* **snapchat:** hide My AI and Games from the chat shortcut bar ([0fd672c](https://github.com/josselinonduty/morphe-patches/commit/0fd672cd790751a810cb114e9470bb685309663d))
+
+### 🐛 Bug Fixes
+
+* **snapchat:**  hide my ai and team snapchat from contacts completely when enabled ([163def7](https://github.com/josselinonduty/morphe-patches/commit/163def7c2a1342d8c55089c1bfeac3110e03c95d))
+* **snapchat:** remove My AI and Team Snapchat from contacts and chat list at the source ([b5d8e69](https://github.com/josselinonduty/morphe-patches/commit/b5d8e69acf32435e18924c11d90930c3fcd34326))
+
 ## [1.5.0](https://github.com/josselinonduty/morphe-patches/compare/v1.4.0...v1.5.0) (2026-12-21)
 
 ### ✨ New Features

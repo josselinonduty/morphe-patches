@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.5.0** (`main`) · **14 patches** across **1 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.6.0-dev.1** (`dev`) · **15 patches** across **1 apps** · back to [README](README.md)
 
 ---
 
@@ -15,8 +15,9 @@
 | **Default tab** | Chooses the tab Snapchat opens on, from the patch settings screen. |
 | **Disable ads** | Blocks ads and analytics uploads, and removes the advertising ID permissions. |
 | **Disable location** | Hides your location from Snapchat and, on Android 13+, revokes location permissions. |
-| **Hide My AI** | Removes the My AI row from the Chat list. |
-| **Hide Team Snapchat** | Removes the Team Snapchat row from the Chat list. |
+| **Hide Games** | Removes Games from the shortcut bar at the top of the Chat list. |
+| **Hide My AI** | Removes My AI from the Chat list and from the contacts (new chat, send to...). |
+| **Hide Team Snapchat** | Removes Team Snapchat from the Chat list and from the contacts (new chat, send to...). |
 | **Patch settings** | Adds a screen to turn most patches on or off without patching again. Open it from the button at the top of Snapchat's Settings, or by long-pressing the icon. |
 | **Remove Games tab** | Removes the Games tab from the tab bar. |
 | **Remove Map tab** | Removes the Map tab from the tab bar. |

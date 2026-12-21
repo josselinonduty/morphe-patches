@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.5.0",
+  "version": "1.6.0-dev.1",
   "patches": [
     {
       "name": "AMOLED dark theme",
@@ -173,8 +173,42 @@
       "options": []
     },
     {
+      "name": "Hide Games",
+      "description": "Removes Games from the shortcut bar at the top of the Chat list.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.snapchat.android",
+          "name": "Snapchat",
+          "description": null,
+          "apkFileType": "APKM_REQUIRED",
+          "appIconColor": "#FFFC00",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "14.37.0.56",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "14.33.1.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide My AI",
-      "description": "Removes the My AI row from the Chat list.",
+      "description": "Removes My AI from the Chat list and from the contacts (new chat, send to...).",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -208,7 +242,7 @@
     },
     {
       "name": "Hide Team Snapchat",
-      "description": "Removes the Team Snapchat row from the Chat list.",
+      "description": "Removes Team Snapchat from the Chat list and from the contacts (new chat, send to...).",
       "default": true,
       "category": null,
       "compatiblePackages": [
