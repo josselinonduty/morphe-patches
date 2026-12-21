@@ -15,7 +15,6 @@ import fr.josselinonduty.snapchat.snapBytecodePatch
 // from LocationManager.getAllProviders(). Both callers (last-known read and
 // requestLocationUpdates) short-circuit to "no provider" on null, so returning
 // null stops Java location reads and update registration without throwing.
-// Spec: S3.1.
 object LocationProviderFingerprint : Fingerprint(
     returnType = "Ljava/lang/String;",
     parameters = listOf(),
@@ -25,7 +24,6 @@ object LocationProviderFingerprint : Fingerprint(
     ),
 )
 
-// Spec: S3.1, S3.3. Anchors: <uses-permission> and Loda component names (not obfuscated).
 // The location permissions stay declared so the patch settings switch can give location back:
 // while it is on, LocationPolicy revokes them at runtime. The Loda components are disabled here
 // and only LocationPolicy re-enables them, when the switch is off.

@@ -18,7 +18,6 @@ private const val SINGLE_JUST = "Lio/reactivex/rxjava3/internal/operators/single
 // ("Ads:Gate:isAdEnabled") consulted before ad items are inserted into
 // Stories / Spotlight / Chat feeds. Returning false disables ad insertion only;
 // unrelated feed logic lives in the neighbouring method.
-// Spec: S2.2.
 object AdEnabledGateFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf("L", "L"),
@@ -29,7 +28,6 @@ object AdEnabledGateFingerprint : Fingerprint(
 // (subclasses Lji7;/Lli7;, driven by BlizzardV2DurableJob processor Lzs7;).
 // Structure: Set.isEmpty() early-out + ObservableFlatMapSingle fan-out.
 // Its own empty-set path returns Single.just(window): a clean success, so no retry storm.
-// Spec: S1.1.
 object BlizzardUploadFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC),
     returnType = SINGLE,
@@ -58,7 +56,6 @@ object ChatFeedAdRequestFingerprint : Fingerprint(
     custom = { _, classDef -> !AccessFlags.ABSTRACT.isSet(classDef.accessFlags) },
 )
 
-// Spec: S1.4. Anchor: <uses-permission> names (not obfuscated).
 private val removeAdIdPermissionsPatch = resourcePatch {
     compatibleWith(SNAPCHAT)
     execute {

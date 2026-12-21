@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-20T18:40:25",
-  "description": "## [1.4.0](https://github.com/josselinonduty/morphe-patches/compare/v1.3.3...v1.4.0) (2026-12-20)\n\n### ✨ New Features\n\n* **snapchat:** add AMOLED dark theme patch ([0be4333](https://github.com/josselinonduty/morphe-patches/commit/0be4333beb05c30e72aea19baa19e01ae32fa696))\n\n### 🐛 Bug Fixes\n\n* **snapchat:** match 6-digit colors in the AMOLED dark theme ([64e9890](https://github.com/josselinonduty/morphe-patches/commit/64e9890850d8605ef698e8011b2ab4b683f3dbf5)), closes [#rrggbb](https://github.com/josselinonduty/morphe-patches/issues/rrggbb)",
-  "download_url": "https://github.com/josselinonduty/morphe-patches/releases/download/v1.4.0/patches-1.4.0.mpp",
+  "created_at": "2026-12-20T23:30:09",
+  "description": "## [1.5.0-dev.3](https://github.com/josselinonduty/morphe-patches/compare/v1.5.0-dev.2...v1.5.0-dev.3) (2026-12-20)\n\n### ✨ New Features\n\n* **snapchat:** block swiping and targeting removed tabs, resources ([bf0f5b5](https://github.com/josselinonduty/morphe-patches/commit/bf0f5b5dc45a5cc78b147e928e827bad4a452eea))",
+  "download_url": "https://github.com/josselinonduty/morphe-patches/releases/download/v1.5.0-dev.3/patches-1.5.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": "1.4.0",
+  "version": "1.5.0-dev.3",
   "public_key": "OmxxYdeQIlukOZ4Tnh1iuEXSMzi1goFAA2aOMxgFXhc="
 }

@@ -2,10 +2,14 @@ package fr.josselinonduty.snapchat.ui
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import fr.josselinonduty.shared.prepend
 import fr.josselinonduty.snapchat.SNAPCHAT
@@ -53,7 +57,19 @@ object TabListFingerprint : Fingerprint(
     },
 )
 
-// Shared hook (hidden dependency): filters the returned list through UiTabs.
+// Anchor: the transition that a swipe, a tap or a link takes between two pages, by its toString().
+object PageTransitionFingerprint : Fingerprint(
+    name = "toString",
+    strings = listOf("Present(inputGesture="),
+)
+
+// Anchor: the swipe handler, which asks the current page for the transitions a gesture triggers.
+object GestureHandlerFingerprint : Fingerprint(
+    strings = listOf("Spec is null for gesture "),
+)
+
+// Shared hook (hidden dependency): filters the returned list through UiTabs, and keeps the
+// transitions from leading to a removed tab.
 val tabListHookPatch = bytecodePatch {
     compatibleWith(SNAPCHAT)
     dependsOn(spoofSignaturePatch, tabContainerIdsPatch)
@@ -71,6 +87,45 @@ val tabListHookPatch = bytecodePatch {
                 move-result-object v$list
             """,
         )
+        redirectRemovedDestinations()
+        dropStationaryGestures()
+    }
+}
+
+// A transition to a removed tab leads to the next shown one.
+private fun redirectRemovedDestinations() {
+    val constructor = PageTransitionFingerprint.classDef.methods.single {
+        it.name == "<init>" && it.accessFlags and AccessFlags.SYNTHETIC.value == 0
+    }
+    val source = constructor.parameterTypes.zipWithNext().indexOfFirst { (a, b) -> a == b && a.startsWith("L") }
+    val destination = "p${source + 2}"
+    constructor.addInstructions(
+        0,
+        """
+            invoke-static { p1, p${source + 1}, $destination }, $UI_TABS->redirect(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+            move-result-object $destination
+            check-cast $destination, ${constructor.parameterTypes[source]}
+        """,
+    )
+}
+
+// At the end of the bar a swipe has nowhere to go: no transition, instead of one onto the same page.
+private fun BytecodePatchContext.dropStationaryGestures() {
+    for (method in mutableClassDefBy(GestureHandlerFingerprint.classDef.type).methods) {
+        val instructions = method.implementation?.instructions?.toList() ?: continue
+        for (index in instructions.indices.reversed()) {
+            val reference = (instructions[index] as? ReferenceInstruction)?.reference as? MethodReference
+            if (reference?.returnType != "Ljava/util/Collection;" ||
+                reference.parameterTypes.lastOrNull() != "Landroid/view/MotionEvent;") continue
+            val result = (instructions[index + 1] as OneRegisterInstruction).registerA
+            method.addInstructions(
+                index + 2,
+                """
+                    invoke-static { v$result }, $UI_TABS->moving(Ljava/util/Collection;)Ljava/util/Collection;
+                    move-result-object v$result
+                """,
+            )
+        }
     }
 }
 
