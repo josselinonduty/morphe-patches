@@ -1,7 +1,13 @@
 package fr.josselinonduty.snapchat.ui
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
+import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.Method
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 import fr.josselinonduty.snapchat.SNAPCHAT
 import fr.josselinonduty.snapchat.core.featureFlagPatch
 import fr.josselinonduty.snapchat.core.spoofSignaturePatch
@@ -17,6 +23,21 @@ object ChatRowBindFingerprint : Fingerprint(
     strings = listOf("FriendFeedItemViewBinding:onBind"),
 )
 
+// Anchor: the static builder of the shortcut bar's items (Games, Near Me, My AI...), the only one
+// that makes the "send to list" picker icon.
+object ShortcutBarFingerprint : Fingerprint(
+    custom = { method: Method, _ ->
+        AccessFlags.STATIC.isSet(method.accessFlags) &&
+            method.returnType != "Ljava/util/ArrayList;" &&
+            method.parameterTypes.any { it == "Ljava/util/List;" } &&
+            (method.implementation?.instructions?.toList() ?: emptyList()).any {
+                it.opcode == Opcode.NEW_INSTANCE &&
+                    ((it as ReferenceInstruction).reference as? TypeReference)?.type ==
+                    "Lcom/snap/modules/send_to_lists/SendToListPickerIcon;"
+            }
+    },
+)
+
 // Shared hook (hidden dependency): hides the row when its name is enabled by a patch below.
 // p0/p1 are v16/v17 here: copy to v0/v1 (invoke-static cannot address them).
 val chatRowHookPatch = bytecodePatch {
@@ -25,6 +46,16 @@ val chatRowHookPatch = bytecodePatch {
     extendWith("extensions/snapchat.mpe")
 
     execute {
+        // The shortcut list parameter is swapped for the same list without the hidden shortcuts.
+        val shortcuts = ShortcutBarFingerprint.method
+        val list = "p${shortcuts.parameterTypes.indexOfFirst { it == "Ljava/util/List;" }}"
+        shortcuts.addInstructions(
+            0,
+            """
+                invoke-static {$list}, $UI_CHAT->filterShortcuts(Ljava/util/List;)Ljava/util/List;
+                move-result-object $list
+            """,
+        )
         ChatRowBindFingerprint.method.prepend(
             """
                 move-object/from16 v0, p0
@@ -57,4 +88,12 @@ val hideTeamSnapchatPatch = snapBytecodePatch(
 ) {
     dependsOn(chatRowHookPatch, featureFlagPatch("team_snapchat"))
     execute { enableRows(2) }
+}
+
+val hideGamesPatch = snapBytecodePatch(
+    name = "Hide Games",
+    description = "Removes Games from the shortcut bar at the top of the Chat list.",
+) {
+    dependsOn(chatRowHookPatch, featureFlagPatch("hide_games"))
+    execute { enableRows(4) }
 }

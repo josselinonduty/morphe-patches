@@ -19,6 +19,7 @@ public final class Features {
     static final String STORIES_TAB = "stories_tab";
     static final String SPOTLIGHT_TAB = "spotlight_tab";
     static final String MY_AI = "my_ai";
+    static final String HIDE_GAMES = "hide_games";
     static final String TEAM_SNAPCHAT = "team_snapchat";
     static final String LOCATION = "location";
     static final String AMOLED = "amoled";
