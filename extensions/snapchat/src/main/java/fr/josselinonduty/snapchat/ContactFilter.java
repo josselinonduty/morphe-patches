@@ -22,15 +22,15 @@ public final class ContactFilter {
     // Accounts removed by the patches present in the build.
     private static volatile int enabled;
 
-    // "FROM Friend", "FROM FriendWithUsername" and their "AS alias". Joins are left alone: they
-    // feed the Chat list and the stories, which are hidden by UiChatList and must keep working.
+    // "FROM Friend", "FROM FriendWithUsername", "FROM Feed" (the Chat list's conversations) and
+    // their "AS alias". Joins are left alone: they feed the stories and must keep working.
     private static final Pattern SOURCE = Pattern.compile(
-        "(?i)\\bFROM\\s+(FriendWithUsername|Friend)\\b(?:\\s+AS\\s+(\\w+))?");
+        "(?i)\\bFROM\\s+(FriendWithUsername|Friend|Feed)\\b(?:\\s+AS\\s+(\\w+))?");
 
     // Lookups of one known account ("WHERE userId = ?"): never filtered, so opening a profile
     // or a conversation by id still resolves.
     private static final Pattern LOOKUP = Pattern.compile(
-        "(?i)\\b(?:userId|username|_id)\\s*=\\s*\\?");
+        "(?i)\\b(?:userId|username|_id|key)\\s*=\\s*\\?");
 
     public static void enable(int mask) {
         enabled |= mask;
@@ -38,7 +38,7 @@ public final class ContactFilter {
 
     /** Called with every SQL query before it runs. Returns it unchanged when nothing applies. */
     public static String rewrite(String sql) {
-        if (sql == null || enabled == 0 || sql.indexOf("Friend") < 0) return sql;
+        if (sql == null || enabled == 0 || (sql.indexOf("Friend") < 0 && sql.indexOf("Feed") < 0)) return sql;
         List<String[]> removed = removedAccounts();
         if (removed.isEmpty() || LOOKUP.matcher(sql).find()) return sql;
 
@@ -52,10 +52,14 @@ public final class ContactFilter {
             String table = source.group(1);
             String alias = source.group(2) != null ? source.group(2) : table;
             // COALESCE: a NULL username or userId must stay in the list.
+            String account = "COALESCE(username, '') NOT IN (" + usernames + ")"
+                + " AND COALESCE(userId, '') NOT IN (" + userIds + ")";
+            // A conversation is removed with its account (NULL friendRowId: group, kept).
+            String where = table.equalsIgnoreCase("Feed")
+                ? "friendRowId IS NULL OR friendRowId IN (SELECT _id FROM Friend WHERE " + account + ")"
+                : account;
             source.appendReplacement(out, Matcher.quoteReplacement(
-                "FROM (SELECT * FROM " + table
-                    + " WHERE COALESCE(username, '') NOT IN (" + usernames + ")"
-                    + " AND COALESCE(userId, '') NOT IN (" + userIds + ")) AS " + alias));
+                "FROM (SELECT * FROM " + table + " WHERE " + where + ") AS " + alias));
             changed = true;
         }
         if (!changed) return sql;

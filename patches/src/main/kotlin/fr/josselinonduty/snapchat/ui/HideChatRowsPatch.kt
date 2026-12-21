@@ -16,13 +16,6 @@ import fr.josselinonduty.snapchat.snapBytecodePatch
 
 private const val UI_CHAT = "Lfr/josselinonduty/snapchat/UiChatList;"
 
-// Anchor: the trace section name of the Chat-feed row binder's onBind(model, previous).
-object ChatRowBindFingerprint : Fingerprint(
-    returnType = "V",
-    parameters = listOf("L", "L"),
-    strings = listOf("FriendFeedItemViewBinding:onBind"),
-)
-
 // Anchor: the static builder of the shortcut bar's items (Games, Near Me, My AI...), the only one
 // that makes the "send to list" picker icon.
 object ShortcutBarFingerprint : Fingerprint(
@@ -38,9 +31,8 @@ object ShortcutBarFingerprint : Fingerprint(
     },
 )
 
-// Shared hook (hidden dependency): hides the row when its name is enabled by a patch below.
-// p0/p1 are v16/v17 here: copy to v0/v1 (invoke-static cannot address them).
-val chatRowHookPatch = bytecodePatch {
+// Shared hook (hidden dependency): drops the shortcuts a patch below hides.
+val shortcutBarHookPatch = bytecodePatch {
     compatibleWith(SNAPCHAT)
     dependsOn(spoofSignaturePatch)
     extendWith("extensions/snapchat.mpe")
@@ -56,18 +48,11 @@ val chatRowHookPatch = bytecodePatch {
                 move-result-object $list
             """,
         )
-        ChatRowBindFingerprint.method.prepend(
-            """
-                move-object/from16 v0, p0
-                move-object/from16 v1, p1
-                invoke-static {v0, v1}, $UI_CHAT->bind(Ljava/lang/Object;Ljava/lang/Object;)V
-            """,
-        )
     }
 }
 
 // Runs before the hook (prepended later => earlier in the method).
-private fun enableRows(mask: Int) = ChatRowBindFingerprint.method.prepend(
+private fun enableShortcuts(mask: Int) = ShortcutBarFingerprint.method.prepend(
     """
         const/4 v0, 0x$mask
         invoke-static {v0}, $UI_CHAT->enable(I)V
@@ -78,9 +63,9 @@ val hideMyAiPatch = snapBytecodePatch(
     name = "Hide My AI",
     description = "Removes My AI from the Chat list and from the contacts (new chat, send to...).",
 ) {
-    dependsOn(chatRowHookPatch, contactFilterHookPatch, featureFlagPatch("my_ai"))
+    dependsOn(shortcutBarHookPatch, contactFilterHookPatch, featureFlagPatch("my_ai"))
     execute {
-        enableRows(1)
+        enableShortcuts(1)
         removeContact(1)
     }
 }
@@ -89,9 +74,8 @@ val hideTeamSnapchatPatch = snapBytecodePatch(
     name = "Hide Team Snapchat",
     description = "Removes Team Snapchat from the Chat list and from the contacts (new chat, send to...).",
 ) {
-    dependsOn(chatRowHookPatch, contactFilterHookPatch, featureFlagPatch("team_snapchat"))
+    dependsOn(shortcutBarHookPatch, contactFilterHookPatch, featureFlagPatch("team_snapchat"))
     execute {
-        enableRows(2)
         removeContact(2)
     }
 }
@@ -100,6 +84,6 @@ val hideGamesPatch = snapBytecodePatch(
     name = "Hide Games",
     description = "Removes Games from the shortcut bar at the top of the Chat list.",
 ) {
-    dependsOn(chatRowHookPatch, featureFlagPatch("hide_games"))
-    execute { enableRows(4) }
+    dependsOn(shortcutBarHookPatch, featureFlagPatch("hide_games"))
+    execute { enableShortcuts(4) }
 }
