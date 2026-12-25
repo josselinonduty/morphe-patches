@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-21T00:16:53",
-  "description": "## [1.5.0](https://github.com/josselinonduty/morphe-patches/compare/v1.4.0...v1.5.0) (2026-12-21)\n\n### ✨ New Features\n\n* **snapchat:** block swiping and targeting removed tabs, resources ([bf0f5b5](https://github.com/josselinonduty/morphe-patches/commit/bf0f5b5dc45a5cc78b147e928e827bad4a452eea))\n* **snapchat:** choose the default tab ([d4c481c](https://github.com/josselinonduty/morphe-patches/commit/d4c481c94e03e279e6c72af0ce0f3903d5f2b31a))\n* **snapchat:** disable cameras and choose the default one ([ca5ac73](https://github.com/josselinonduty/morphe-patches/commit/ca5ac7384094dffa47de2ca78a3dc5e1e2144352))",
-  "download_url": "https://github.com/josselinonduty/morphe-patches/releases/download/v1.5.0/patches-1.5.0.mpp",
+  "created_at": "2026-12-21T23:11:48",
+  "description": "## [1.6.0-dev.2](https://github.com/josselinonduty/morphe-patches/compare/v1.6.0-dev.1...v1.6.0-dev.2) (2026-12-21)\n\n### ✨ New Features\n\n* **snapchat:** add a developer mode that logs screens, taps and requests ([c655a1b](https://github.com/josselinonduty/morphe-patches/commit/c655a1b31f44624f0c04f6b6f5cc48bf585069fc))\n* **snapchat:** unlock Snapchat+ features locally without contacting the server ([af213a8](https://github.com/josselinonduty/morphe-patches/commit/af213a8032c16cd6c4bd8431ee4fcdca55b5314e))",
+  "download_url": "https://github.com/josselinonduty/morphe-patches/releases/download/v1.6.0-dev.2/patches-1.6.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.5.0",
+  "version": "1.6.0-dev.2",
   "public_key": "OmxxYdeQIlukOZ4Tnh1iuEXSMzi1goFAA2aOMxgFXhc="
 }
